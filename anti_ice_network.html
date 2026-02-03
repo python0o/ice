@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1></h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1></h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 750px;
+                 background-color: #222222;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "blue", "font": {"color": "white"}, "id": "@RepPressley", "label": "@RepPressley", "shape": "dot", "size": 10, "title": "Ayanna Pressley, MA-7th District"}, {"color": "red", "font": {"color": "white"}, "id": "Squad", "label": "Squad", "shape": "dot", "size": 10, "title": "Progressive network"}, {"color": "blue", "font": {"color": "white"}, "id": "@IlhanMN", "label": "@IlhanMN", "shape": "dot", "size": 10, "title": "Ilhan Omar"}, {"color": "blue", "font": {"color": "white"}, "id": "@EdMarkey", "label": "@EdMarkey", "shape": "dot", "size": 10, "title": "Sen. Ed Markey"}, {"color": "blue", "font": {"color": "white"}, "id": "@DeliaRamirezIL", "label": "@DeliaRamirezIL", "shape": "dot", "size": 10, "title": "Rep. Delia Ramirez"}, {"color": "blue", "font": {"color": "white"}, "id": "@JillTokuda", "label": "@JillTokuda", "shape": "dot", "size": 10, "title": "Rep. Jill Tokuda"}, {"color": "red", "font": {"color": "white"}, "id": "LCLAA", "label": "LCLAA", "shape": "dot", "size": 10, "title": "Labor Council for Latin American Advancement"}, {"color": "blue", "font": {"color": "white"}, "id": "@ACLUMass", "label": "@ACLUMass", "shape": "dot", "size": 10, "title": "ACLU MA"}, {"color": "green", "font": {"color": "white"}, "id": "Boston, MA", "label": "Boston, MA", "shape": "dot", "size": 10, "title": "Boston/East Boston protests"}, {"color": "blue", "font": {"color": "white"}, "id": "@MIRACoalition", "label": "@MIRACoalition", "shape": "dot", "size": 10, "title": "Massachusetts Immigrant and Refugee Advocacy Coalition"}, {"color": "green", "font": {"color": "white"}, "id": "West Newbury, MA", "label": "West Newbury, MA", "shape": "dot", "size": 10, "title": "Individual doxxers"}, {"color": "green", "font": {"color": "white"}, "id": "Groveland, MA", "label": "Groveland, MA", "shape": "dot", "size": 10, "title": "Individual doxxers"}, {"color": "red", "font": {"color": "white"}, "id": "PMC", "label": "PMC", "shape": "dot", "size": 10, "title": "Protecting Massachusetts Communities"}, {"color": "red", "font": {"color": "white"}, "id": "Brazilian Workers Center", "label": "Brazilian Workers Center", "shape": "dot", "size": 10, "title": "Partner org"}, {"color": "red", "font": {"color": "white"}, "id": "SEIU State Council", "label": "SEIU State Council", "shape": "dot", "size": 10, "title": "SEIU affiliate"}, {"color": "blue", "font": {"color": "white"}, "id": "@SEIU32BJ", "label": "@SEIU32BJ", "shape": "dot", "size": 10, "title": "SEIU 32BJ"}, {"color": "blue", "font": {"color": "white"}, "id": "@1199SEIU", "label": "@1199SEIU", "shape": "dot", "size": 10, "title": "1199 SEIU"}, {"color": "blue", "font": {"color": "white"}, "id": "@SEIU509", "label": "@SEIU509", "shape": "dot", "size": 10, "title": "SEIU 509"}, {"color": "blue", "font": {"color": "white"}, "id": "@MASSTeachers", "label": "@MASSTeachers", "shape": "dot", "size": 10, "title": "Massachusetts Teachers Association"}, {"color": "blue", "font": {"color": "white"}, "id": "@JALSA_MA", "label": "@JALSA_MA", "shape": "dot", "size": 10, "title": "Jewish Alliance for Law and Social Action"}, {"color": "blue", "font": {"color": "white"}, "id": "@GovMauraHealey", "label": "@GovMauraHealey", "shape": "dot", "size": 10, "title": "Gov. Maura Healey"}, {"color": "green", "font": {"color": "white"}, "id": "Worcester, MA", "label": "Worcester, MA", "shape": "dot", "size": 10, "title": "Doxxing hub"}, {"color": "blue", "font": {"color": "white"}, "id": "@ACLU_NH", "label": "@ACLU_NH", "shape": "dot", "size": 10, "title": "ACLU of New Hampshire"}, {"color": "red", "font": {"color": "white"}, "id": "No Ice NH", "label": "No Ice NH", "shape": "dot", "size": 10, "title": "Coalition protesting facilities"}, {"color": "blue", "font": {"color": "white"}, "id": "@BLM_NH", "label": "@BLM_NH", "shape": "dot", "size": 10, "title": "BLM NH"}, {"color": "blue", "font": {"color": "white"}, "id": "@NHLatinos", "label": "@NHLatinos", "shape": "dot", "size": 10, "title": "NH Latino Dems"}, {"color": "green", "font": {"color": "white"}, "id": "Merrimack, NH", "label": "Merrimack, NH", "shape": "dot", "size": 10, "title": "Proposed ICE facility protests"}, {"color": "green", "font": {"color": "white"}, "id": "Berlin, NH", "label": "Berlin, NH", "shape": "dot", "size": 10, "title": "Opposed ICE prisons"}, {"color": "green", "font": {"color": "white"}, "id": "Concord, NH", "label": "Concord, NH", "shape": "dot", "size": 10, "title": "State House protests"}, {"color": "green", "font": {"color": "white"}, "id": "Nashua, NH", "label": "Nashua, NH", "shape": "dot", "size": 10, "title": "Border ops, local risks"}, {"color": "green", "font": {"color": "white"}, "id": "Hanover, NH", "label": "Hanover, NH", "shape": "dot", "size": 10, "title": "Protests"}, {"color": "blue", "font": {"color": "white"}, "id": "@wmcpusa", "label": "@wmcpusa", "shape": "dot", "size": 10, "title": "Western Massachusetts CPUSA"}, {"color": "blue", "font": {"color": "white"}, "id": "@CPUSA", "label": "@CPUSA", "shape": "dot", "size": 10, "title": "Communist Party USA"}, {"color": "red", "font": {"color": "white"}, "id": "Twin Cities Club", "label": "Twin Cities Club", "shape": "dot", "size": 10, "title": "MN CPUSA protests"}, {"color": "red", "font": {"color": "white"}, "id": "Virginia Communists", "label": "Virginia Communists", "shape": "dot", "size": 10, "title": "ICE facility actions"}, {"color": "blue", "font": {"color": "white"}, "id": "@CommunistUSA", "label": "@CommunistUSA", "shape": "dot", "size": 10, "title": "Revolutionary Communists of America"}, {"color": "blue", "font": {"color": "white"}, "id": "@IndivisiblePly", "label": "@IndivisiblePly", "shape": "dot", "size": 10, "title": "Indivisible Plymouth"}, {"color": "red", "font": {"color": "white"}, "id": "DSA", "label": "DSA", "shape": "dot", "size": 10, "title": "Democratic Socialists of America"}, {"color": "red", "font": {"color": "white"}, "id": "Palestinian Youth Movement", "label": "Palestinian Youth Movement", "shape": "dot", "size": 10, "title": "Coordinated actions"}, {"color": "green", "font": {"color": "white"}, "id": "Northampton, MA", "label": "Northampton, MA", "shape": "dot", "size": 10, "title": "Western MA protests"}, {"color": "green", "font": {"color": "white"}, "id": "Greenfield, MA", "label": "Greenfield, MA", "shape": "dot", "size": 10, "title": "Western MA protests"}, {"color": "blue", "font": {"color": "white"}, "id": "@GoodMornBadNews", "label": "@GoodMornBadNews", "shape": "dot", "size": 10, "title": "Independent news handle"}, {"color": "blue", "font": {"color": "white"}, "id": "@MsNow", "label": "@MsNow", "shape": "dot", "size": 10, "title": "MSNBC ties"}, {"color": "blue", "font": {"color": "white"}, "id": "@LaborOnTheLine", "label": "@LaborOnTheLine", "shape": "dot", "size": 10, "title": "Union strikes"}, {"color": "red", "font": {"color": "white"}, "id": "Party for Socialism and Liberation", "label": "Party for Socialism and Liberation", "shape": "dot", "size": 10, "title": "Shutdown actions"}, {"color": "blue", "font": {"color": "white"}, "id": "@RepSethMagaziner", "label": "@RepSethMagaziner", "shape": "dot", "size": 10, "title": "Rep. Seth Magaziner"}]);
+                  edges = new vis.DataSet([{"from": "@RepPressley", "label": "part_of", "to": "Squad", "width": 1}, {"from": "@RepPressley", "label": "collaborates_with", "to": "@IlhanMN", "width": 1}, {"from": "@RepPressley", "label": "legislative_ties", "to": "@EdMarkey", "width": 1}, {"from": "@RepPressley", "label": "co_sponsored", "to": "@DeliaRamirezIL", "width": 1}, {"from": "@RepPressley", "label": "co_sponsored", "to": "@JillTokuda", "width": 1}, {"from": "@RepPressley", "label": "linked_to", "to": "LCLAA", "width": 1}, {"from": "@RepPressley", "label": "ties_via_events", "to": "@ACLUMass", "width": 1}, {"from": "@RepPressley", "label": "located_in", "to": "Boston, MA", "width": 1}, {"from": "@RepPressley", "label": "retweets_from", "to": "@MIRACoalition", "width": 1}, {"from": "@RepPressley", "label": "doxxing_in", "to": "West Newbury, MA", "width": 1}, {"from": "@RepPressley", "label": "doxxing_in", "to": "Groveland, MA", "width": 1}, {"from": "@MIRACoalition", "label": "chairs", "to": "PMC", "width": 1}, {"from": "@MIRACoalition", "label": "partners_with", "to": "Brazilian Workers Center", "width": 1}, {"from": "@MIRACoalition", "label": "partners", "to": "@ACLUMass", "width": 1}, {"from": "@MIRACoalition", "label": "partners", "to": "SEIU State Council", "width": 1}, {"from": "@MIRACoalition", "label": "partners", "to": "@SEIU32BJ", "width": 1}, {"from": "@MIRACoalition", "label": "partners", "to": "@1199SEIU", "width": 1}, {"from": "@MIRACoalition", "label": "partners", "to": "@SEIU509", "width": 1}, {"from": "@MIRACoalition", "label": "partners", "to": "@MASSTeachers", "width": 1}, {"from": "@MIRACoalition", "label": "partners", "to": "@JALSA_MA", "width": 1}, {"from": "@MIRACoalition", "label": "webbed_with", "to": "@GovMauraHealey", "width": 1}, {"from": "@MIRACoalition", "label": "doxxing_hub", "to": "Worcester, MA", "width": 1}, {"from": "@MIRACoalition", "label": "ties_to", "to": "Boston, MA", "width": 1}, {"from": "@MIRACoalition", "label": "overlaps_with", "to": "@ACLU_NH", "width": 1}, {"from": "@ACLU_NH", "label": "national_network", "to": "@ACLUMass", "width": 1}, {"from": "@ACLU_NH", "label": "ties_to", "to": "No Ice NH", "width": 1}, {"from": "@ACLU_NH", "label": "active_alongside", "to": "@BLM_NH", "width": 1}, {"from": "@ACLU_NH", "label": "active_alongside", "to": "@NHLatinos", "width": 1}, {"from": "@ACLU_NH", "label": "protests_at", "to": "Merrimack, NH", "width": 1}, {"from": "@ACLU_NH", "label": "opposes_at", "to": "Berlin, NH", "width": 1}, {"from": "@ACLU_NH", "label": "protests_at", "to": "Concord, NH", "width": 1}, {"from": "@ACLU_NH", "label": "local_risks", "to": "Nashua, NH", "width": 1}, {"from": "@ACLU_NH", "label": "protests_in", "to": "Hanover, NH", "width": 1}, {"from": "@wmcpusa", "label": "part_of", "to": "@CPUSA", "width": 1}, {"from": "@wmcpusa", "label": "links_to", "to": "Twin Cities Club", "width": 1}, {"from": "@wmcpusa", "label": "links_to", "to": "Virginia Communists", "width": 1}, {"from": "@wmcpusa", "label": "collaborates_with", "to": "@CommunistUSA", "width": 1}, {"from": "@wmcpusa", "label": "active_alongside", "to": "@IndivisiblePly", "width": 1}, {"from": "@wmcpusa", "label": "overlaps_with", "to": "DSA", "width": 1}, {"from": "@wmcpusa", "label": "coordinated_actions", "to": "Palestinian Youth Movement", "width": 1}, {"from": "@wmcpusa", "label": "protests_in", "to": "Northampton, MA", "width": 1}, {"from": "@wmcpusa", "label": "protests_in", "to": "Greenfield, MA", "width": 1}, {"from": "@GoodMornBadNews", "label": "shares_content_with", "to": "@MsNow", "width": 1}, {"from": "@GoodMornBadNews", "label": "shares_content_with", "to": "@LaborOnTheLine", "width": 1}, {"from": "@GoodMornBadNews", "label": "media_arm_for", "to": "DSA", "width": 1}, {"from": "@GoodMornBadNews", "label": "media_arm_for", "to": "Party for Socialism and Liberation", "width": 1}, {"from": "@GoodMornBadNews", "label": "echoes_posts", "to": "@RepSethMagaziner", "width": 1}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"nodes": {"borderWidth": 2, "shape": "dot", "scaling": {"min": 10, "max": 30}}, "edges": {"color": {"inherit": true}, "smooth": false}, "physics": {"barnesHut": {"gravitationalConstant": -8000, "springLength": 250, "springConstant": 0.001}, "minVelocity": 0.75}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
